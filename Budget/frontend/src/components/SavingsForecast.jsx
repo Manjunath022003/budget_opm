@@ -41,8 +41,24 @@ export default function SavingsForecast({ monthlyIncome, expenses, savingsGoal }
     }
   }
 
-  if (loading) return <div className="forecast-loading">⏳ Calculating your savings timeline...</div>
-  if (error) return <div className="forecast-error">❌ {error}</div>
+  if (loading) return <div className="forecast-loading">
+    <svg style={{ width: '20px', height: '20px', display: 'inline', marginRight: '8px', verticalAlign: 'middle' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <circle cx="12" cy="12" r="1"></circle>
+      <path d="M12 1v6m0 6v6"></path>
+      <path d="M4.22 4.22l4.24 4.24m5.08 5.08l4.24 4.24"></path>
+      <path d="M1 12h6m6 0h6"></path>
+      <path d="M4.22 19.78l4.24-4.24m5.08-5.08l4.24-4.24"></path>
+    </svg>
+    Calculating your savings timeline...
+  </div>
+  if (error) return <div className="forecast-error">
+    <svg style={{ width: '20px', height: '20px', display: 'inline', marginRight: '8px', verticalAlign: 'middle' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="8" x2="12" y2="12"></line>
+      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+    </svg>
+    {error}
+  </div>
   if (!forecast) return null
 
   const formatCurrency = (val) => `₹${val.toLocaleString('en-IN', { maximumFractionDigits: 0 })}`
@@ -144,7 +160,14 @@ export default function SavingsForecast({ monthlyIncome, expenses, savingsGoal }
       {/* Message for those who can't reach goal */}
       {!forecast.canReachGoal && (
         <div className="no-goal-message">
-          <h4>💡 Tip to Reach Your Goal</h4>
+          <h4>
+            <svg style={{ width: '18px', height: '18px', display: 'inline', marginRight: '6px', verticalAlign: 'middle' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            Tip to Reach Your Goal
+          </h4>
           <p>Your current savings rate is insufficient. You need to either:</p>
           <ul>
             <li>Increase your monthly income</li>

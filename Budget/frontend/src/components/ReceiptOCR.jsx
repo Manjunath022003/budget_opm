@@ -140,7 +140,13 @@ export default function ReceiptOCR({ onExtractData }) {
   return (
     <div className="receipt-ocr-container">
       <div className="receipt-ocr-header">
-        <h3>📸 Receipt OCR</h3>
+        <h3>
+          <svg className="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+          Receipt OCR
+        </h3>
         <p>Upload a receipt image to auto-extract expense details</p>
       </div>
 
@@ -153,7 +159,10 @@ export default function ReceiptOCR({ onExtractData }) {
                 <img src={imagePreview} alt="Receipt preview" className="receipt-preview" />
               ) : (
                 <>
-                  <div className="upload-icon">📷</div>
+                  <svg className="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
                   <p>Click to upload or drag receipt image</p>
                 </>
               )}
@@ -176,7 +185,11 @@ export default function ReceiptOCR({ onExtractData }) {
               }}
               className="btn-secondary"
             >
-              ✕ Clear Image
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              Clear Image
             </button>
           )}
         </div>
@@ -189,7 +202,13 @@ export default function ReceiptOCR({ onExtractData }) {
                 <span className="spinner-small"></span> Processing ({progress}%)
               </>
             ) : (
-              '🔍 Extract Data from Receipt'
+              <>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                Extract Data from Receipt
+              </>
             )}
           </button>
         )}
@@ -221,7 +240,10 @@ export default function ReceiptOCR({ onExtractData }) {
                 </div>
 
                 <button onClick={handleApplyData} className="btn-apply">
-                  ✅ Apply to Form
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  Apply to Form
                 </button>
               </div>
             )}

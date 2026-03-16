@@ -42,8 +42,21 @@ export default function BudgetComparison({ expenses }) {
     }
   }
 
-  if (loading) return <div className="comparison-loading">📊 Analyzing your spending patterns...</div>
-  if (error) return <div className="comparison-error">❌ {error}</div>
+  if (loading) return <div className="comparison-loading">
+    <svg style={{ width: '20px', height: '20px', display: 'inline', marginRight: '8px', verticalAlign: 'middle' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <line x1="12" y1="2" x2="12" y2="22"></line>
+      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+    </svg>
+    Analyzing your spending patterns...
+  </div>
+  if (error) return <div className="comparison-error">
+    <svg style={{ width: '20px', height: '20px', display: 'inline', marginRight: '8px', verticalAlign: 'middle' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="8" x2="12" y2="12"></line>
+      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+    </svg>
+    {error}
+  </div>
   if (!comparison) return null
 
   const chartData = comparison.categoryComparisons.map(cat => ({
@@ -145,11 +158,34 @@ export default function BudgetComparison({ expenses }) {
       {/* Key Insights */}
       {comparison.insights && comparison.insights.length > 0 && (
         <div className="insights-section">
-          <h4>💡 Key Insights</h4>
+          <h4>
+            <svg style={{ width: '18px', height: '18px', display: 'inline', marginRight: '6px', verticalAlign: 'middle' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            Key Insights
+          </h4>
           {comparison.insights.map((insight, idx) => {
-            let icon = '💡'
-            if (insight.type === 'warning') icon = '⚠️'
-            if (insight.type === 'positive') icon = '✅'
+            let icon = (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+            )
+            if (insight.type === 'warning') icon = (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3.05h16.94a2 2 0 0 0 1.71-3.05L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            )
+            if (insight.type === 'positive') icon = (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            )
 
             return (
               <div key={idx} className={`insight insight-${insight.type}`}>

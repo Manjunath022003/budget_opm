@@ -23,7 +23,7 @@
 }
 
 .forecast-card {
-  background: white;
+  background: #f9f9f9;
   border-radius: 10px;
   padding: 20px;
   text-align: center;
@@ -47,7 +47,7 @@
 }
 
 .card-label {
-  color: #666;
+  color: #333;
   font-size: 0.85rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -58,13 +58,13 @@
 .card-value {
   font-size: 1.6rem;
   font-weight: bold;
-  color: #333;
+  color: #51cf66;
   margin-bottom: 5px;
 }
 
 .card-subtitle {
   font-size: 0.8rem;
-  color: #999;
+  color: #444;
 }
 
 /* Milestones Section */
@@ -136,11 +136,11 @@
 
 .milestone-amount {
   font-weight: 600;
-  color: #333;
+  color: #1a1a1a;
 }
 
 .milestone-time {
-  color: #999;
+  color: #666;
   font-size: 0.85rem;
 }
 
@@ -180,7 +180,7 @@
 }
 
 .scenarios-intro {
-  color: #666;
+  color: #555;
   font-size: 0.9rem;
   margin-bottom: 15px;
 }
@@ -224,7 +224,7 @@
 .scenario-name {
   flex: 1;
   font-weight: 600;
-  color: #333;
+  color: #1a1a1a;
   font-size: 0.95rem;
 }
 
@@ -238,7 +238,7 @@
 }
 
 .scenario-description {
-  color: #666;
+  color: #555;
   font-size: 0.85rem;
   line-height: 1.4;
   margin-bottom: 12px;
@@ -263,7 +263,7 @@
 .metric-label {
   display: block;
   font-size: 0.75rem;
-  color: #999;
+  color: #666;
   margin-bottom: 4px;
   font-weight: 600;
   text-transform: uppercase;
@@ -274,7 +274,7 @@
   display: block;
   font-size: 0.95rem;
   font-weight: bold;
-  color: #333;
+  color: #1a1a1a;
 }
 
 .metric.savings-potential .metric-value {
@@ -296,7 +296,7 @@
 }
 
 .scenario-details .detail span:first-child {
-  color: #999;
+  color: #666;
 }
 
 .scenario-details strong {
@@ -365,4 +365,169 @@
     flex-direction: column;
     gap: 8px;
   }
+}
+
+
+/* Dark Mode Styles */
+[data-theme="dark"] .savings-forecast {
+  background: linear-gradient(135deg, rgba(81, 207, 102, 0.05), rgba(76, 175, 80, 0.05));
+  border-color: rgba(81, 207, 102, 0.2);
+}
+
+[data-theme="dark"] .savings-forecast h3 {
+  color: #51cf66;
+}
+
+[data-theme="dark"] .forecast-card {
+  background: #252d3d;
+  border-color: #2d3748;
+  border-left-color: #51cf66;
+}
+
+[data-theme="dark"] .forecast-card:hover {
+  border-color: #51cf66;
+  box-shadow: 0 4px 12px rgba(81, 207, 102, 0.2);
+}
+
+[data-theme="dark"] .forecast-card.goal-timeline {
+  border-left-color: #00D4FF;
+}
+
+[data-theme="dark"] .forecast-card.warning {
+  border-left-color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
+}
+
+[data-theme="dark"] .card-label {
+  color: #a0aec0;
+}
+
+[data-theme="dark"] .card-value {
+  color: #51cf66;
+}
+
+[data-theme="dark"] .card-subtitle {
+  color: #718096;
+}
+
+[data-theme="dark"] .milestones-section {
+  background: #252d3d;
+  border-color: #2d3748;
+}
+
+[data-theme="dark"] .milestones-section h4 {
+  color: #51cf66;
+}
+
+[data-theme="dark"] .milestones-chart {
+  background: #1a1f2e;
+}
+
+[data-theme="dark"] .progress-bar {
+  background: #2d3748;
+}
+
+[data-theme="dark"] .milestone-amount {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .milestone-time {
+  color: #718096;
+}
+
+[data-theme="dark"] .projection-section {
+  background: #252d3d;
+  border-color: #2d3748;
+}
+
+[data-theme="dark"] .projection-section h4 {
+  color: #00D4FF;
+}
+
+[data-theme="dark"] .projection-chart {
+  background: #1a1f2e;
+}
+
+[data-theme="dark"] .scenarios-section {
+  background: #252d3d;
+  border-color: #2d3748;
+}
+
+[data-theme="dark"] .scenarios-section h4 {
+  color: #ff9f43;
+}
+
+[data-theme="dark"] .scenarios-intro {
+  color: #cbd5e0;
+}
+
+[data-theme="dark"] .scenario-card {
+  border-color: #2d3748;
+  background: linear-gradient(135deg, rgba(255, 159, 67, 0.05), rgba(255, 200, 100, 0.03));
+}
+
+[data-theme="dark"] .scenario-card:hover {
+  border-color: #ff9f43;
+  box-shadow: 0 4px 12px rgba(255, 159, 67, 0.2);
+}
+
+[data-theme="dark"] .scenario-card.selected {
+  border-color: #ff9f43;
+  background: linear-gradient(135deg, rgba(255, 159, 67, 0.15), rgba(255, 200, 100, 0.1));
+}
+
+[data-theme="dark"] .scenario-name {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .scenario-description {
+  color: #cbd5e0;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .metric {
+  background: rgba(255, 159, 67, 0.1);
+}
+
+[data-theme="dark"] .metric-label {
+  color: #718096;
+}
+
+[data-theme="dark"] .metric-value {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .scenario-details {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .scenario-details .detail span:first-child {
+  color: #718096;
+}
+
+[data-theme="dark"] .no-goal-message {
+  background: rgba(255, 107, 107, 0.1);
+  border-color: rgba(255, 107, 107, 0.2);
+  color: #fc8181;
+}
+
+[data-theme="dark"] .no-goal-message h4 {
+  color: #fc8181;
+}
+
+[data-theme="dark"] .no-goal-message p {
+  color: #cbd5e0;
+}
+
+[data-theme="dark"] .no-goal-message li {
+  color: #cbd5e0;
+}
+
+[data-theme="dark"] .forecast-loading,
+[data-theme="dark"] .forecast-error {
+  color: #a0aec0;
+}
+
+[data-theme="dark"] .forecast-error {
+  color: #fc8181;
 }

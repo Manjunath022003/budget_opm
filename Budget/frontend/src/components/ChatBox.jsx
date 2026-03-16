@@ -291,7 +291,16 @@ export default function ChatBox({ financialData }) {
         onClick={() => setCollapsed(!collapsed)}
         title={collapsed ? 'Open Chat' : 'Close Chat'}
       >
-        {collapsed ? '💬' : '✕'}
+        {collapsed ? (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        )}
       </button>
 
       {/* Chat Box */}
@@ -306,13 +315,23 @@ export default function ChatBox({ financialData }) {
           <>
             {/* Chat Header */}
             <div className="chat-header">
-              <h3>💬 Financial Advisor</h3>
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                Financial Advisor
+              </h3>
               <button
                 className="clear-btn"
                 onClick={clearChat}
                 title="Clear chat"
               >
-                🗑️
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: '16px', height: '16px' }}>
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  <line x1="10" y1="11" x2="10" y2="17"></line>
+                  <line x1="14" y1="11" x2="14" y2="17"></line>
+                </svg>
               </button>
             </div>
 
@@ -320,17 +339,41 @@ export default function ChatBox({ financialData }) {
             {financialData && (
               <div className="chat-data-summary">
                 <div style={{ fontSize: '0.85rem', color: '#666', marginBottom: '8px' }}>
-                  📊 <strong>Analyzing your data:</strong>
+                  <svg style={{ width: '16px', height: '16px', display: 'inline', marginRight: '6px', verticalAlign: 'middle' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <line x1="12" y1="2" x2="12" y2="22"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                  </svg>
+                  <strong>Analyzing your data:</strong>
                 </div>
                 <div style={{ fontSize: '0.8rem', color: '#777', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                   {financialData.monthlyIncome && (
-                    <span>💰 Income: ₹{financialData.monthlyIncome.toLocaleString()}</span>
+                    <span>
+                      <svg style={{ width: '14px', height: '14px', display: 'inline', marginRight: '4px', verticalAlign: 'middle' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <circle cx="12" cy="12" r="1"></circle>
+                        <path d="M12 1v6m0 6v6"></path>
+                        <path d="M4.22 4.22l4.24 4.24m5.08 5.08l4.24 4.24"></path>
+                        <path d="M1 12h6m6 0h6"></path>
+                        <path d="M4.22 19.78l4.24-4.24m5.08-5.08l4.24-4.24"></path>
+                      </svg>
+                      Income: ₹{financialData.monthlyIncome.toLocaleString()}
+                    </span>
                   )}
                   {financialData.expenses && financialData.expenses.length > 0 && (
-                    <span>📝 {financialData.expenses.length} expense(s): ₹{financialData.expenses.reduce((sum, e) => sum + parseFloat(e.amount || 0), 0).toLocaleString()}</span>
+                    <span>
+                      <svg style={{ width: '14px', height: '14px', display: 'inline', marginRight: '4px', verticalAlign: 'middle' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                      </svg>
+                      {financialData.expenses.length} expense(s): ₹{financialData.expenses.reduce((sum, e) => sum + parseFloat(e.amount || 0), 0).toLocaleString()}
+                    </span>
                   )}
                   {financialData.savingsGoal && (
-                    <span>🎯 Goal: ₹{financialData.savingsGoal.toLocaleString()}</span>
+                    <span>
+                      <svg style={{ width: '14px', height: '14px', display: 'inline', marginRight: '4px', verticalAlign: 'middle' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                      </svg>
+                      Goal: ₹{financialData.savingsGoal.toLocaleString()}
+                    </span>
                   )}
                 </div>
               </div>

@@ -170,6 +170,9 @@
 
 .btn-arrow {
   transition: transform 0.3s ease;
+  width: 20px;
+  height: 20px;
+  display: inline-block;
 }
 
 .get-started-btn:hover .btn-arrow {
@@ -256,12 +259,15 @@
 }
 
 .icon-emoji {
-  font-size: 180px;
+  width: 180px;
+  height: 180px;
   position: relative;
   z-index: 2;
   animation: float 6s ease-in-out infinite;
   filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.15));
   margin-top: -120px;
+  color: white;
+  stroke: white;
 }
 
 .icon-subtitle {

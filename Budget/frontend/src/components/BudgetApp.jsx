@@ -58,7 +58,16 @@ export default function BudgetApp() {
           // Form View
           <>
             <div className="header">
-              <h1>💰 Budget Optimization Assistant</h1>
+              <h1>
+                <svg className="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="1"></circle>
+                  <path d="M12 1v6m0 6v6"></path>
+                  <path d="M4.22 4.22l4.24 4.24m5.08 5.08l4.24 4.24"></path>
+                  <path d="M1 12h6m6 0h6"></path>
+                  <path d="M4.22 19.78l4.24-4.24m5.08-5.08l4.24-4.24"></path>
+                </svg>
+                Budget Optimization Assistant
+              </h1>
               <p>Get personalized savings and optimization recommendations</p>
             </div>
 
@@ -68,7 +77,12 @@ export default function BudgetApp() {
 
             {error && (
               <div className="error">
-                ❌ {error}
+                <svg className="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                {error}
               </div>
             )}
 

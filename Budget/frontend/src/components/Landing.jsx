@@ -59,7 +59,10 @@ export default function Landing() {
 
             <button className="get-started-btn" onClick={handleGetStarted}>
               Get Started
-              <span className="btn-arrow">→</span>
+              <svg className="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
             </button>
           </div>
 
@@ -83,7 +86,13 @@ export default function Landing() {
               <div className="icon-inner-glow"></div>
               
               {/* Icon */}
-              <div className="icon-emoji">💰</div>
+              <svg className="icon-emoji" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="1"></circle>
+                <path d="M12 1v6m0 6v6"></path>
+                <path d="M4.22 4.22l4.24 4.24m5.08 5.08l4.24 4.24"></path>
+                <path d="M1 12h6m6 0h6"></path>
+                <path d="M4.22 19.78l4.24-4.24m5.08-5.08l4.24-4.24"></path>
+              </svg>
             </div>
 
             {/* Subtitle under icon */}
